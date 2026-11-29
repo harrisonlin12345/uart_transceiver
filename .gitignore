@@ -1,0 +1,37 @@
+# Quartus compilation directories
+db/
+incremental_db/
+output_files/
+.qsys_edit/
+
+# Generated simulation files
+simulation/qsim/
+simulation/modelsim/
+work/
+*.vcd
+*.wlf
+*.vstf
+*.vt
+
+# Compilation reports
+*.rpt
+*.summary
+*.smsg
+*.qws
+*.qdf
+*.sof
+*.pof
+*.jdi
+*.sld
+
+# Temporary and backup files
+*.bak
+*.log
+*.tmp
+*.qsf~
+*.v~
+*.vhd~
+
+# Operating system files
+.DS_Store
+Thumbs.db
