@@ -1,0 +1,61 @@
+
+`timescale 1ns/1ps
+
+module tb_uart;
+
+    logic clk = 0;
+    logic rst = 1;
+
+    logic tx_start = 0;
+    logic [7:0] tx_data;
+    logic tx_serial;
+    logic tx_busy;
+
+    logic [7:0] rx_data;
+    logic rx_valid;
+
+    // 50 MHz clock
+    always #10 clk = ~clk;
+
+    uart_transceiver dut (
+        .clk(clk),
+        .rst(rst),
+        .tx_start(tx_start),
+        .tx_data(tx_data),
+        .tx_serial(tx_serial),
+        .tx_busy(tx_busy),
+        .rx_serial(tx_serial), // Loopback
+        .rx_data(rx_data),
+        .rx_valid(rx_valid)
+    );
+
+    initial begin
+        repeat (5) @(posedge clk);
+        @(negedge clk);
+        rst = 0;
+
+        // Transmit 0xA5
+        @(negedge clk);
+        tx_data = 8'hA5;
+        tx_start = 1;
+
+        @(negedge clk);
+        tx_start = 0;
+
+        // Wait for receiver to finish
+        wait(rx_valid == 1);
+
+        if (rx_data == 8'hA5)
+            $display("PASS: Received %h", rx_data);
+        else
+            $error("FAIL: Received %h", rx_data);
+
+        $finish;
+    end
+
+    initial begin
+        #1_000_000;
+        $fatal(1, "UART test timed out");
+    end
+
+endmodule
