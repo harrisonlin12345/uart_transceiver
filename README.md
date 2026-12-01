@@ -1,6 +1,6 @@
 # uart_transceiver
 
-A UART transceiver implemented in Verilog HDL using
+A UART transceiver implemented in SystemVerilog using
 Intel Quartus Prime.
 
 ## Overview
